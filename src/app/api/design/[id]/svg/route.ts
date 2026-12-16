@@ -8,9 +8,9 @@ import { NextRequest, NextResponse } from "next/server";
  */
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const designId = params.id;
+  const { id: designId } = await params;
   const apiKey = process.env.PRINTIFY_API_KEY;
 
   // If we have a real API key, we could fetch the design image from Printify

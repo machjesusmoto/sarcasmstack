@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 const VALID: (ProductCategory | "all")[] = ["all", "apparel", "drinkware", "accessories", "wall"];
 
 interface ShopPageProps {
-  searchParams: { category?: string };
+  searchParams: Promise<{ category?: string }>;
 }
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
-  const requested = searchParams?.category;
+  const { category: requested } = await searchParams;
   const category: ProductCategory | "all" =
     requested && VALID.includes(requested as ProductCategory | "all")
       ? (requested as ProductCategory | "all")

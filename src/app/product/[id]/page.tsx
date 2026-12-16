@@ -5,7 +5,7 @@ import { ProductDetails } from "@/components/product-details";
 import { ProductCard } from "@/components/product-card";
 
 interface ProductPageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 // Pre-render every product at build time.
@@ -14,7 +14,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const product = getProduct(params.id);
+  const { id } = await params;
+  const product = getProduct(id);
   if (!product) return { title: "Not found" };
   return {
     title: product.title,
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const product = getProduct(params.id);
+  const { id } = await params;
+  const product = getProduct(id);
   if (!product) notFound();
 
   // Related: same category, exclude self, up to 4.
