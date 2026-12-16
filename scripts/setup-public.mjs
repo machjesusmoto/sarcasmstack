@@ -22,7 +22,16 @@ if (!existsSync(target)) {
 }
 
 // Already exists (link or dir)?
-if (existsSync(link) || lstatSync(link + "").isSymbolicLink?.()) {
+let linkExists = existsSync(link);
+if (!linkExists) {
+  try {
+    linkExists = lstatSync(link).isSymbolicLink();
+  } catch {
+    linkExists = false;
+  }
+}
+
+if (linkExists) {
   // Replace a stale link/dir if it's not pointing at target.
   try {
     if (lstatSync(link).isSymbolicLink()) {
